@@ -17,6 +17,9 @@ namespace NexusAdventure.Runtime
         float vertical;
         float elapsed;
         bool initialized;
+        bool paused;
+        Vector3 touchMove;
+        bool touchJumpRequested;
         Material floor,orange,blue,green,purple;
         void Start()
         {
@@ -66,11 +69,14 @@ namespace NexusAdventure.Runtime
         {
             if(!initialized)return;
             if(KeyboardControls.RestartPressed()){Restart();return;}
-            if(state.Complete)return;
+            if(paused||state.Complete){touchMove=Vector3.zero;touchJumpRequested=false;return;}
             elapsed+=Time.deltaTime;
-            var move=KeyboardControls.Movement();
+            var move=KeyboardControls.Movement()+touchMove;
+            if(move.sqrMagnitude>1f)move.Normalize();
             if(player.isGrounded&&vertical<0)vertical=-2;
-            if(KeyboardControls.ActionPressed()&&player.isGrounded)vertical=config.jumpSpeed;
+            if((KeyboardControls.ActionPressed()||touchJumpRequested)&&player.isGrounded)vertical=config.jumpSpeed;
+            touchJumpRequested=false;
+            touchMove=Vector3.zero;
             vertical-=config.gravity*Time.deltaTime;
             player.Move((move*config.moveSpeed+Vector3.up*vertical)*Time.deltaTime);
             var p=player.transform.position;
@@ -95,7 +101,7 @@ namespace NexusAdventure.Runtime
             cameraRig.LookAt(focus+Vector3.forward*2);
         }
         void Restart()
-        {state=new ExpeditionState(crystals.Count,checkpoints.Length-1);elapsed=0;foreach(var c in crystals)c.gameObject.SetActive(true);gate.gameObject.SetActive(true);MoveToCheckpoint();}
+        {state=new ExpeditionState(crystals.Count,checkpoints.Length-1);elapsed=0;paused=false;touchMove=Vector3.zero;touchJumpRequested=false;foreach(var c in crystals)c.gameObject.SetActive(true);gate.gameObject.SetActive(true);MoveToCheckpoint();}
         void MoveToCheckpoint()
         {player.enabled=false;player.transform.position=checkpoints[state.Checkpoint];player.enabled=true;vertical=0;}
         void Respawn()
@@ -105,13 +111,27 @@ namespace NexusAdventure.Runtime
         void OnGUI()
         {
             if(!initialized)return;
-            GUILayout.BeginArea(new Rect(18,18,375,190),GUI.skin.box);
+            float w=Mathf.Min(375f,Screen.width-32f);
+            GUILayout.BeginArea(new Rect(16,16,w,205),GUI.skin.box);
             GUILayout.Label("NEXUS ADVENTURE | Crystal Causeway");
-            GUILayout.Label("WASD: move | Space: jump | R: restart");
+            GUILayout.Label("WASD / Touch D-Pad: move | Space / Jump | R: restart");
             GUILayout.Label("Crystals: "+state.Collected+" / "+state.Goal+" | Falls: "+state.Falls);
             GUILayout.Label("Checkpoint: "+state.Checkpoint+" | Time: "+elapsed.ToString("F1")+"s");
-            GUILayout.Label(state.Complete?"EXPEDITION COMPLETE":state.GateOpen?"Gate unlocked — reach exit":"Collect all crystals and reach exit");
+            GUILayout.Label(paused?"PAUSED":state.Complete?"EXPEDITION COMPLETE":state.GateOpen?"Gate unlocked — reach exit":"Collect all crystals and reach exit");
+            GUILayout.BeginHorizontal();
+            if(GUILayout.Button(paused?"Resume":"Pause"))paused=!paused;
+            if(GUILayout.Button(state.Complete?"Play Again":"Restart"))Restart();
+            GUILayout.EndHorizontal();
             GUILayout.EndArea();
+
+            // Mobile touch D-pad (bottom-left) and Jump button (bottom-right)
+            float btn=Mathf.Clamp(Screen.height*0.09f,48f,72f);
+            float padX=24f,padY=Screen.height-(btn*3f)-24f;
+            if(GUI.RepeatButton(new Rect(padX+btn,padY,btn,btn),"▲"))touchMove+=Vector3.forward;
+            if(GUI.RepeatButton(new Rect(padX,padY+btn,btn,btn),"◄"))touchMove+=Vector3.left;
+            if(GUI.RepeatButton(new Rect(padX+btn*2f,padY+btn,btn,btn),"►"))touchMove+=Vector3.right;
+            if(GUI.RepeatButton(new Rect(padX+btn,padY+btn*2f,btn,btn),"▼"))touchMove+=Vector3.back;
+            if(GUI.Button(new Rect(Screen.width-btn*1.9f-24f,Screen.height-btn*1.5f-24f,btn*1.9f,btn*1.5f),"JUMP"))touchJumpRequested=true;
         }
         void OnDestroy(){foreach(var m in materials)if(m)Destroy(m);}
     }
