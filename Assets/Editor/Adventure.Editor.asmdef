@@ -1,0 +1,9 @@
+{
+  "name": "NexusAdventure.Editor",
+  "references": [
+    "NexusAdventure.Runtime"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ]
+}

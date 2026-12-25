@@ -1,0 +1,7 @@
+{
+  "name": "NexusAdventure.Runtime",
+  "references": [
+    "NexusAdventure.Core",
+    "Unity.InputSystem"
+  ]
+}
