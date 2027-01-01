@@ -6,6 +6,7 @@
 - Base SHA: `9e81707e99a6160c6df8f188ba4f025837349611`
 - Feature branch: `feature/case-study/progression-invariants`
 - Implementation commit: `380c524e4881bb857d41ebf71d1e12a6daf4ca0f`
+- Handoff/evidence commit: `b7d38e9c15e1639a9b6520376c3db4ce0d1ba64c`
 - Unity: `6000.3.10f1` (Editor version in `ProjectSettings/ProjectVersion.txt`).
 - No push, merge, or paid service/deployment.
 
@@ -28,6 +29,7 @@
 | Unity PlayMode result XML | 3/3 passed; full run, fall recovery, gate unlock, and completion included |
 | Unity `DemoBuilder.BuildMac` | Exit 0; `Build Finished, Result: Success` |
 | Built app inspection | 102 MB; Mach-O universal `arm64` + `x86_64`; ad-hoc signature |
+| Executable SHA-256 | `9620a989686fefbd109723c9db022bdfd3fda4482eb311b6b8dd83a6d50045ee` |
 | Manual visual/playthrough | Not completed |
 | Device touch test / Profiler / FPS | Not run |
 
@@ -41,10 +43,11 @@ See [`evidence/verification.md`](evidence/verification.md), `editmode.xml`,
   access-token message, followed by successful entitlement resolution.
 - The Editor log contained a TLS certificate verification warning. It did not
   prevent the local build; no external service was added or paid for.
-- A local visual playthrough could not be completed because the desktop
-  Computer Use focus-restoration guard rejected UI navigation. No shell or
-  AppleScript workaround was used. The built app is available at the local,
-  gitignored path `Builds/NexusAdventure.app`.
+- A local visual playthrough could not be completed: Unity Hub had no
+  registered projects and the Computer Use app bridge reported the locally
+  built bundle identifier as not installed. No shell/AppleScript launcher or
+  focus workaround was used. The built app is available at the local,
+  gitignored path `Builds/NexusAdventure.app`; no gameplay video was captured.
 - The app is ad-hoc signed and not notarized. Do not describe it as a
   distributable production release.
 - No profiler, gameplay FPS, touch-device, or device performance evidence is
