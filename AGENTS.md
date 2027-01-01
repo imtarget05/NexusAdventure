@@ -6,3 +6,4 @@
 - Treat source/static checks as distinct from C# compilation, real gameplay, CI and profiling.
 - Record command, commit, Unity version, logs and acceptance evidence; no invented metrics.
 - First priority: import with pinned Unity, resolve compile failures, generate scene, verify play loop, run tests, build.
+- Use `Tools/CoreChecks` for the license-free progression model; do not describe it as a Unity PlayMode or device test.
