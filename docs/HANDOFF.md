@@ -7,6 +7,7 @@
 - Feature branch: `feature/case-study/progression-invariants`
 - Implementation commit: `380c524e4881bb857d41ebf71d1e12a6daf4ca0f`
 - Handoff/evidence commit: `b7d38e9c15e1639a9b6520376c3db4ce0d1ba64c`
+- Checksum and standalone-UI limitation commit: `93c5b40`
 - Unity: `6000.3.10f1` (Editor version in `ProjectSettings/ProjectVersion.txt`).
 - No push, merge, or paid service/deployment.
 
