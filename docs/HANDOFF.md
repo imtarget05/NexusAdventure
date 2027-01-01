@@ -5,7 +5,7 @@
 - Repository: <https://github.com/imtarget05/NexusAdventure>
 - Base SHA: `9e81707e99a6160c6df8f188ba4f025837349611`
 - Feature branch: `feature/case-study/progression-invariants`
-- Implementation commit: pending local checkpoint commit.
+- Implementation commit: `380c524e4881bb857d41ebf71d1e12a6daf4ca0f`
 - Unity: `6000.3.10f1` (Editor version in `ProjectSettings/ProjectVersion.txt`).
 - No push, merge, or paid service/deployment.
 
