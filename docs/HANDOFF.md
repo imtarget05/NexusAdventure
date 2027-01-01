@@ -3,7 +3,7 @@
 - Repository: https://github.com/imtarget05/NexusAdventure
 - Base SHA: `9e81707e99a6160c6df8f188ba4f025837349611`
 - Branch: `feature/case-study/progression-invariants`
-- Commit: pending documentation commit
+- Evidence commit: `48ba7a9912f64de713b5e5ff5be6fc1add3eabe9`
 - Existing feature audited: deterministic collectible/checkpoint/finish state
   model in `Assets/Core/ExpeditionState.cs`.
 
