@@ -1,37 +1,72 @@
-# Handoff
+# Engineering Handoff
 
-- Repository: https://github.com/imtarget05/NexusAdventure
+## Checkpoint
+
+- Repository: <https://github.com/imtarget05/NexusAdventure>
 - Base SHA: `9e81707e99a6160c6df8f188ba4f025837349611`
-- Branch: `feature/case-study/progression-invariants`
-- Evidence commit: `48ba7a9912f64de713b5e5ff5be6fc1add3eabe9`
-- Existing feature audited: deterministic collectible/checkpoint/finish state
-  model in `Assets/Core/ExpeditionState.cs`.
+- Feature branch: `feature/case-study/progression-invariants`
+- Implementation commit: pending local checkpoint commit.
+- Unity: `6000.3.10f1` (Editor version in `ProjectSettings/ProjectVersion.txt`).
+- No push, merge, or paid service/deployment.
 
-## Changes
+## Delivered changes
 
-- Updated `README.md`, `AGENTS.md`, and `docs/TEST_RESULTS.md` with the local
-  Session 6 evidence and explicit Unity verification limits.
-- Added `docs/CASE_STUDY.md`, `docs/INTERVIEW.md`, and this handoff.
-- No gameplay code, third-party source, or assets changed.
+- Modular runtime controller, procedural course builder, phase model, IMGUI
+  menu/HUD, keyboard and touch affordances, and `PlayerPrefs` save store.
+- Progression snapshot export/restore with input validation and atomic failure.
+- `DemoBuilder` to generate `Assets/Generated/Demo.unity` and build macOS.
+- Expanded Unity EditMode/PlayMode tests and standalone .NET CoreChecks.
+- Generated scene/config assets, package lock, Unity metadata, and updated
+  README, case study, interview notes, performance caveat, and test results.
 
-## Verification
+## Commands and results
 
-- `DOTNET_ROLL_FORWARD=Major dotnet run --project Tools/CoreChecks/CoreChecks.csproj -c Release`:
-  **6/6 passed** on macOS with .NET runtime 10.0.11.
-- Unity Test Runner (8 authored tests), Editor import, PlayMode smoke, build,
-  device gameplay, and profiling: **NOT RUN**; compatible licensed Unity Editor
-  is unavailable.
+| Check | Result |
+|---|---|
+| `~/.local/bin/dotnet8 run --project Tools/CoreChecks/CoreChecks.csproj -c Release` | 9/9 passed |
+| Unity EditMode result XML | 11/11 passed |
+| Unity PlayMode result XML | 3/3 passed; full run, fall recovery, gate unlock, and completion included |
+| Unity `DemoBuilder.BuildMac` | Exit 0; `Build Finished, Result: Success` |
+| Built app inspection | 102 MB; Mach-O universal `arm64` + `x86_64`; ad-hoc signature |
+| Manual visual/playthrough | Not completed |
+| Device touch test / Profiler / FPS | Not run |
 
-## Next steps
+See [`evidence/verification.md`](evidence/verification.md), `editmode.xml`,
+`playmode.xml`, and `macos-build-summary.md` for the persisted evidence.
 
-1. Open with Unity `6000.3.10f1`, generate the demo scene, and confirm stable,
-   unique collectible IDs and checkpoint wiring.
-2. Run EditMode and PlayMode tests, then build and test on a target device.
-3. Record real logs and profiling only after those actions execute.
+## Blockers and caveats
+
+- Unity resolved an assigned Unity Personal entitlement (unlimited expiry) and
+  completed both test runs and the build. The log also contained an unavailable
+  access-token message, followed by successful entitlement resolution.
+- The Editor log contained a TLS certificate verification warning. It did not
+  prevent the local build; no external service was added or paid for.
+- A local visual playthrough could not be completed because the desktop
+  Computer Use focus-restoration guard rejected UI navigation. No shell or
+  AppleScript workaround was used. The built app is available at the local,
+  gitignored path `Builds/NexusAdventure.app`.
+- The app is ad-hoc signed and not notarized. Do not describe it as a
+  distributable production release.
+- No profiler, gameplay FPS, touch-device, or device performance evidence is
+  available.
+
+## Next actions
+
+1. Open `Builds/NexusAdventure.app` in a normal desktop session and manually
+   verify title/menu, movement/jump, collecting all crystals, gate/exit,
+   pause/resume, and save/continue after relaunch.
+2. Capture a real gameplay demo and record tested device/resolution only after
+   manual validation.
+3. Test touch controls on a device and profile representative hardware before
+   making performance claims.
+4. If adding cloud persistence, first define account identity, migration, and
+   conflict/recovery semantics; the current local save is single-profile.
 
 ## Portfolio summary
 
-This case isolates progression invariants from Unity runtime objects and
-verifies the same C# state model in a standalone runner. AI assistance reviewed
-the existing implementation and added evidence documentation; it did not
-author the existing gameplay model.
+Delivered a modular Unity adventure vertical slice with a complete
+collect-to-unlock gameplay loop, local save/continue, deterministic progression
+invariants, Unity integration tests, scene generation, and a successful
+universal macOS build. AI assistance implemented the runtime/save/build/test
+changes and documentation; test/build results are recorded separately from
+manual playthrough and profiling, which remain unverified.

@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="11" result="Passed" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2027-01-01 15:57:50Z" end-time="2027-01-01 15:57:50Z" duration="0.0363655">
+  <test-suite type="TestSuite" id="1000" name="NexusAdventure" fullname="NexusAdventure" runstate="Runnable" testcasecount="11" result="Passed" start-time="2027-01-01 15:57:50Z" end-time="2027-01-01 15:57:50Z" duration="0.036366" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1013" name="NexusAdventure.Tests.dll" fullname="PROJECT_ROOT/Library/ScriptAssemblies/NexusAdventure.Tests.dll" runstate="Runnable" testcasecount="11" result="Passed" start-time="2027-01-01 15:57:50Z" end-time="2027-01-01 15:57:50Z" duration="0.028294" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="90916" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestFixture" id="1001" name="ExpeditionTests" fullname="ExpeditionTests" classname="ExpeditionTests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2027-01-01 15:57:50Z" end-time="2027-01-01 15:57:50Z" duration="0.026737" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1006" name="CheckpointCannotRegress" fullname="ExpeditionTests.CheckpointCannotRegress" methodname="CheckpointCannotRegress" classname="ExpeditionTests" runstate="Runnable" seed="248075900" result="Passed" start-time="2027-01-01 15:57:50Z" end-time="2027-01-01 15:57:50Z" duration="0.010099" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1008" name="CompleteIsTerminal" fullname="ExpeditionTests.CompleteIsTerminal" methodname="CompleteIsTerminal" classname="ExpeditionTests" runstate="Runnable" seed="2129665738" result="Passed" start-time="2027-01-01 15:57:50Z" end-time="2027-01-01 15:57:50Z" duration="0.000802" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1011" name="CompletionCannotRestoreWithoutAllCrystals" fullname="ExpeditionTests.CompletionCannotRestoreWithoutAllCrystals" methodname="CompletionCannotRestoreWithoutAllCrystals" classname="ExpeditionTests" runstate="Runnable" seed="799982664" result="Passed" start-time="2027-01-01 15:57:50Z" end-time="2027-01-01 15:57:50Z" duration="0.000768" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1002" name="DuplicateCrystalDoesNotIncrement" fullname="ExpeditionTests.DuplicateCrystalDoesNotIncrement" methodname="DuplicateCrystalDoesNotIncrement" classname="ExpeditionTests" runstate="Runnable" seed="1731493841" result="Passed" start-time="2027-01-01 15:57:50Z" end-time="2027-01-01 15:57:50Z" duration="0.000142" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1007" name="FallRetainsCollectibles" fullname="ExpeditionTests.FallRetainsCollectibles" methodname="FallRetainsCollectibles" classname="ExpeditionTests" runstate="Runnable" seed="778190073" result="Passed" start-time="2027-01-01 15:57:50Z" end-time="2027-01-01 15:57:50Z" duration="0.000100" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1005" name="FinishBlockedBeforeGate" fullname="ExpeditionTests.FinishBlockedBeforeGate" methodname="FinishBlockedBeforeGate" classname="ExpeditionTests" runstate="Runnable" seed="2084450810" result="Passed" start-time="2027-01-01 15:57:50Z" end-time="2027-01-01 15:57:50Z" duration="0.000072" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1004" name="GateRequiresAllCrystals" fullname="ExpeditionTests.GateRequiresAllCrystals" methodname="GateRequiresAllCrystals" classname="ExpeditionTests" runstate="Runnable" seed="2070229338" result="Passed" start-time="2027-01-01 15:57:50Z" end-time="2027-01-01 15:57:50Z" duration="0.000087" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1003" name="InvalidCrystalRejected" fullname="ExpeditionTests.InvalidCrystalRejected" methodname="InvalidCrystalRejected" classname="ExpeditionTests" runstate="Runnable" seed="1217650447" result="Passed" start-time="2027-01-01 15:57:50Z" end-time="2027-01-01 15:57:50Z" duration="0.000056" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1010" name="InvalidRestoreDoesNotPartiallyMutateState" fullname="ExpeditionTests.InvalidRestoreDoesNotPartiallyMutateState" methodname="InvalidRestoreDoesNotPartiallyMutateState" classname="ExpeditionTests" runstate="Runnable" seed="636296828" result="Passed" start-time="2027-01-01 15:57:50Z" end-time="2027-01-01 15:57:50Z" duration="0.000098" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1009" name="RestoredRunKeepsUniqueProgress" fullname="ExpeditionTests.RestoredRunKeepsUniqueProgress" methodname="RestoredRunKeepsUniqueProgress" classname="ExpeditionTests" runstate="Runnable" seed="1500863047" result="Passed" start-time="2027-01-01 15:57:50Z" end-time="2027-01-01 15:57:50Z" duration="0.000837" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1012" name="SaveStoreRoundTripsProgress" fullname="ExpeditionTests.SaveStoreRoundTripsProgress" methodname="SaveStoreRoundTripsProgress" classname="ExpeditionTests" runstate="Runnable" seed="575393556" result="Passed" start-time="2027-01-01 15:57:50Z" end-time="2027-01-01 15:57:50Z" duration="0.003981" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Saving results to: PROJECT_ROOT/docs/evidence/editmode.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

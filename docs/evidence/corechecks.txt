@@ -1,0 +1,10 @@
+PASS: collect distinct IDs
+PASS: invalid item IDs
+PASS: gate and finish
+PASS: checkpoint bounds
+PASS: respawn preserves progress
+PASS: terminal state
+PASS: save restore
+PASS: invalid restore is atomic
+PASS: completion restore requires goal
+All core checks passed.

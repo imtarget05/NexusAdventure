@@ -1,10 +1,14 @@
-# NexusAdventure — Verified Test Results
+# NexusAdventure — Verification Results
 
-**Execution Date:** 2026-12-25  
-**Environment:** Ubuntu 24.04 Linux, .NET 8.0.34.
+## Session 6
 
-## .NET 8 CoreChecks (6/6 PASSED)
-Command: `dotnet run --project Tools/CoreChecks/CoreChecks.csproj -c Release`
+**Editor:** Unity `6000.3.10f1`
+**Project test platform:** macOS ARM64 workstation
+
+### .NET progression checks — 9/9 passed
+
+Command: `~/.local/bin/dotnet8 run --project Tools/CoreChecks/CoreChecks.csproj -c Release`
+
 ```text
 PASS: collect distinct IDs
 PASS: invalid item IDs
@@ -12,24 +16,36 @@ PASS: gate and finish
 PASS: checkpoint bounds
 PASS: respawn preserves progress
 PASS: terminal state
+PASS: save restore
+PASS: invalid restore is atomic
+PASS: completion restore requires goal
 All core checks passed.
 ```
 
-## Pending
-- Unity Test Runner (8 authored tests: 7 EditMode, 1 PlayMode), PlayMode smoke test, and Standalone build require Unity `6000.3.10f1` with a valid license.
+### Unity Test Runner
 
-## Session 6 local rerun
+- EditMode: **11 passed, 0 failed** — [`evidence/editmode.xml`](evidence/editmode.xml)
+- PlayMode: **3 passed, 0 failed** — [`evidence/playmode.xml`](evidence/playmode.xml)
 
-**Execution Date:** 2027-01-01
+The PlayMode cases verify course bootstrap, menu → new run → pause →
+save/return → continue, and crystal collection → checkpoint/fall recovery →
+gate unlock → completion. The tests do not substitute for a human gameplay
+playthrough.
 
-**Environment:** macOS arm64, .NET runtime 10.0.11 with major roll-forward.
+### macOS build
 
-Command: `DOTNET_ROLL_FORWARD=Major dotnet run --project Tools/CoreChecks/CoreChecks.csproj -c Release`
+- Result: **Succeeded** using `NexusAdventure.Editor.DemoBuilder.BuildMac`.
+- Bundle: local `Builds/NexusAdventure.app`, universal `arm64` + `x86_64`,
+  102 MB, ad-hoc signed.
+- Sanitized command/result summary: [`evidence/macos-build-summary.md`](evidence/macos-build-summary.md)
 
-Result: **6/6 checks passed**: distinct collectible IDs, invalid IDs, gate/finish,
-checkpoint bounds, progress retained after a fall, and terminal completion.
-This confirms the standalone progression core; it does not verify the Unity
-scene, controller integration, PlayMode behavior, build, or profiling.
+### Not run
 
-Unity Test Runner, PlayMode smoke test, standalone build, and device gameplay
-remain **NOT RUN** because a compatible licensed Unity Editor is unavailable.
+- Manual visual playthrough, device touch input, gameplay profiling, FPS, and
+  device performance measurements.
+- The Unity log included an unavailable access-token message before successful
+  Unity Personal entitlement resolution, and a non-blocking TLS certificate
+  verification warning. The test runs and build still completed successfully.
+
+Historical 6/6 CoreChecks and the older .NET microbenchmark are recorded in
+repository history; they are not results for this Session 6 implementation.

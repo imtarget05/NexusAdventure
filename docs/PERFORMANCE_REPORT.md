@@ -7,5 +7,10 @@
 |---|---:|---:|---|
 | `ExpeditionState` full cycle (3 crystals + checkpoint + finish) | 100,000 | 49.76 | 100,000 completed (~0.50 µs/cycle) |
 
-## Pending
-- Unity 3D scene frame times, draw calls, physics step timings, and GPU profiling require Unity `6000.3.10f1`.
+## Session 6 status
+
+The Unity `6000.3.10f1` macOS player was built successfully, but build success
+does not measure gameplay performance. No Unity Profiler capture, frame-time,
+draw-call, physics, GPU, FPS, or device result was collected. The historical
+.NET microbenchmark above is not a before/after comparison for this runtime
+vertical slice.

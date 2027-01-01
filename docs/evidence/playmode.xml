@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="3" result="Passed" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2027-01-01 16:12:09Z" end-time="2027-01-01 16:12:09Z" duration="0.383748">
+  <test-suite type="TestSuite" id="1008" name="NexusAdventure" fullname="NexusAdventure" runstate="Runnable" testcasecount="3" result="Passed" start-time="2027-01-01 16:12:09Z" end-time="2027-01-01 16:12:09Z" duration="0.383748" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1005" name="NexusAdventure.PlayTests.dll" fullname="PROJECT_ROOT/Library/ScriptAssemblies/NexusAdventure.PlayTests.dll" runstate="Runnable" testcasecount="3" result="Passed" start-time="2027-01-01 16:12:09Z" end-time="2027-01-01 16:12:09Z" duration="0.376843" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="26746" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestFixture" id="1001" name="ExpeditionSmokeTests" fullname="ExpeditionSmokeTests" classname="ExpeditionSmokeTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2027-01-01 16:12:09Z" end-time="2027-01-01 16:12:09Z" duration="0.375365" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1004" name="FullRunKeepsProgressAfterFallAndCompletes" fullname="ExpeditionSmokeTests.FullRunKeepsProgressAfterFallAndCompletes" methodname="FullRunKeepsProgressAfterFallAndCompletes" classname="ExpeditionSmokeTests" runstate="Runnable" seed="1692901569" result="Passed" start-time="2027-01-01 16:12:09Z" end-time="2027-01-01 16:12:09Z" duration="0.356061" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1003" name="MenuCanSaveAndContinueAPlayingRun" fullname="ExpeditionSmokeTests.MenuCanSaveAndContinueAPlayingRun" methodname="MenuCanSaveAndContinueAPlayingRun" classname="ExpeditionSmokeTests" runstate="Runnable" seed="1460195666" result="Passed" start-time="2027-01-01 16:12:09Z" end-time="2027-01-01 16:12:09Z" duration="0.007829" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1002" name="SceneBootstrapsOriginalCourse" fullname="ExpeditionSmokeTests.SceneBootstrapsOriginalCourse" methodname="SceneBootstrapsOriginalCourse" classname="ExpeditionSmokeTests" runstate="Runnable" seed="1577121670" result="Passed" start-time="2027-01-01 16:12:09Z" end-time="2027-01-01 16:12:09Z" duration="0.003616" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Saving results to: PROJECT_ROOT/docs/evidence/playmode.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

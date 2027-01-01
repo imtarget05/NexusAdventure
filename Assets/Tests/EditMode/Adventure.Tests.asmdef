@@ -1,7 +1,8 @@
 {
   "name": "NexusAdventure.Tests",
   "references": [
-    "NexusAdventure.Core"
+    "NexusAdventure.Core",
+    "NexusAdventure.Runtime"
   ],
   "includePlatforms": [
     "Editor"

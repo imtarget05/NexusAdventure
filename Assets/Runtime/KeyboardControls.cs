@@ -43,5 +43,17 @@ namespace NexusAdventure.Runtime
             return false;
 #endif
         }
+        public static bool PausePressed()
+        {
+#if ENABLE_INPUT_SYSTEM
+            var kb=Keyboard.current;
+            if(kb!=null)return kb.escapeKey.wasPressedThisFrame;
+#endif
+#if ENABLE_LEGACY_INPUT_MANAGER
+            return Input.GetKeyDown(KeyCode.Escape);
+#else
+            return false;
+#endif
+        }
     }
 }

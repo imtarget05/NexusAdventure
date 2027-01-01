@@ -27,5 +27,11 @@ namespace NexusAdventure.Editor
             var result=BuildPipeline.BuildPlayer(new[]{ScenePath},"Builds/NexusAdventure.x86_64",BuildTarget.StandaloneLinux64,BuildOptions.None);
             if(result.summary.result!=BuildResult.Succeeded)throw new InvalidOperationException("Build did not succeed");
         }
+        public static void BuildMac()
+        {
+            Generate();Directory.CreateDirectory("Builds");
+            var result=BuildPipeline.BuildPlayer(new[]{ScenePath},"Builds/NexusAdventure.app",BuildTarget.StandaloneOSX,BuildOptions.None);
+            if(result.summary.result!=BuildResult.Succeeded)throw new InvalidOperationException("macOS build did not succeed");
+        }
     }
 }

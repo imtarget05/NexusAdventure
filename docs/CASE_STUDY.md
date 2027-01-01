@@ -1,50 +1,120 @@
-# Case study: progression invariants in a 3D adventure
+# Case Study: Crystal Causeway Vertical Slice
 
 ## Problem
 
-Collectibles, checkpoints, death, and level completion can be triggered in
-unexpected orders. A repeated collectible must not count twice, a fall must not
-erase earned progress, and a completed run must not mutate again.
+NexusAdventure contained a progression core and a small set of Unity tests, but
+did not provide an end-to-end adventure loop that could be opened, tested, and
+built as a desktop demo. The case study objective was to connect state
+correctness, game lifecycle, persistence, and a reproducible scene without
+introducing licensed-asset ambiguity or unnecessary online services.
 
-## Design
+## Solution
 
-`Assets/Core/ExpeditionState.cs` is a Unity-independent state model. A
-`HashSet<int>` tracks distinct collectible identities; checkpoint values are
-bounded and monotonic; the gate opens only when the goal count is reached; a
-fall increments a counter without clearing progression; and completion is
-terminal.
+The vertical slice builds a short 3D causeway in code. The player crosses
+platform gaps, recovers three crystals, reaches a checkpoint, avoids a moving
+hazard, opens the gate, and reaches the exit beacon. A menu, HUD, pause/resume,
+continue, new-run, and completion state make the loop independently
+demonstrable.
 
-The controller and generated Unity course consume that state, while the
-standalone .NET project links the same source file for fast deterministic
-checks. The model stays separate from `CharacterController`, scene objects, and
-Unity lifecycle so core rules can be tested without an Editor.
+The runtime is split into focused modules:
 
-## Trade-offs
+- `ExpeditionState`: Unity-independent progression rules and snapshot restore.
+- `ExpeditionCourse`: generated course geometry, collectible transforms,
+  hazard, player, camera, and lighting.
+- `ExpeditionController`: Unity lifecycle, movement, collision outcomes,
+  phase transitions, and orchestration.
+- `ExpeditionHud`: title/menu, status HUD, pause/completion overlays, and
+  keyboard/touch affordances.
+- `ExpeditionSaveStore`: schema-versioned local persistence through
+  `PlayerPrefs`.
+- `DemoBuilder`: reproducible Unity scene generation and macOS player build.
 
-- The core stores integer collectible IDs and a configured goal instead of
-  Unity object references. This keeps tests deterministic, but the scene must
-  assign unique IDs consistently.
-- Progress is retained on fall, matching this prototype's checkpoint loop.
-  Persistent save data across application restarts is not implemented here.
-- A tiny pure-C# rules layer is preferred over introducing a game framework or
-  adding a database to a local single-player prototype.
+## Architecture
 
-## Evidence and limits
+```mermaid
+flowchart TD
+  Controls["Keyboard / touch"]
+  Runtime["ExpeditionController"]
+  Core["ExpeditionState"]
+  Course["ExpeditionCourse"]
+  UI["ExpeditionHud"]
+  Save["ExpeditionSaveStore"]
+  Builder["DemoBuilder"]
+  Scene["Assets/Generated/Demo.unity"]
 
-- Local Session 6 checks: **6/6 passed** with the standalone .NET runner.
-- The repository also contains 8 authored Unity tests; they were **not run**.
-- Unity `6000.3.10f1` import, generated scene, gameplay, device behavior,
-  standalone build, and profiler results remain unverified.
+  Controls --> Runtime
+  Runtime --> Core
+  Runtime --> Course
+  Runtime --> UI
+  Runtime --> Save
+  Builder --> Scene
+  Scene --> Runtime
+```
 
-## Attribution
+## Correctness and recovery
 
-The project is independently authored and MIT-licensed. Its architecture
-references Unity Open Project 1; no source code, characters, levels, art, or
-audio from that project were copied for this case study.
+- Crystal collection is ID-based and rejects duplicates and out-of-range IDs.
+- The gate requires every configured crystal.
+- Checkpoints advance monotonically within the course's bounds.
+- Falls increment a counter without clearing collected items or checkpoint.
+- Completion is terminal.
+- Restore validates all snapshot fields before changing state; duplicate IDs,
+  invalid checkpoints, negative counters, or impossible completion snapshots
+  do not partially mutate progression.
+- Unity tests cover scene bootstrap and menu → play → pause → save/menu →
+  continue transitions. The standalone .NET runner checks core invariants
+  without relying on Unity.
 
-## AI assistance
+## ADRs and trade-offs
 
-AI assistance was used to review the existing progression model, execute its
-standalone checks, and prepare evidence and interview documentation. The model
-and game project predate this session; no new gameplay implementation is
-claimed here.
+### Keep the progression core pure C#
+
+This allows the exact state source to be exercised quickly and deterministically
+outside Unity. Unity behavior still requires EditMode/PlayMode verification;
+CoreChecks alone cannot validate movement, rendering, or input.
+
+### Persist locally with versioned PlayerPrefs
+
+The single-player prototype needs a simple resume point, not an account
+backend. A schema version and full validation make unsupported/corrupt state
+fail explicitly. PlayerPrefs is not encrypted, cloud-synced, or appropriate as
+a high-value data store.
+
+### Generate assets from primitives
+
+Runtime geometry and materials avoid external asset licensing and make the
+vertical slice reproducible. The result is a functional engineering demo, not
+a production art direction or performance-optimized level.
+
+### Use an IMGUI HUD and touch affordances
+
+This avoids adding a UI package and keeps the demo self-contained. Touch
+controls have not been verified on a device, and a production interface would
+need dedicated layout/accessibility work.
+
+## Verification
+
+- CoreChecks: 9/9 passed.
+- Unity EditMode: 11/11 passed.
+- Unity PlayMode: 3/3 passed, including a full run through crystal collection,
+  checkpoint/fall recovery, gate unlock, and completion.
+- Unity `6000.3.10f1` generated the scene and built a macOS universal app
+  (`arm64` and `x86_64`); app bundle size was 102 MB.
+- The installed Editor resolved an assigned Unity Personal entitlement and
+  completed the build. A license access-token warning and a TLS certificate
+  warning were logged, but did not fail the build.
+- Manual visual playthrough, device input, and profiling remain unverified.
+
+Detailed files and caveats are listed in [`HANDOFF.md`](HANDOFF.md) and
+[`evidence/verification.md`](evidence/verification.md).
+
+## Attribution and AI contribution
+
+The project is MIT-licensed. Unity Open Project 1 is an architectural
+reference only; no source, levels, characters, art, or audio were copied. The
+course geometry and materials are generated by this repository.
+
+AI assistance implemented and tested the modular runtime, save/restore path,
+scene/build automation, and documentation in this case study. The contribution
+is represented by the checked-in diffs and verification evidence; no
+performance or manual gameplay result is attributed without measurement.
