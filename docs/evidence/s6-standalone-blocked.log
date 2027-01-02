@@ -1,0 +1,31 @@
+NexusAdventure standalone gameplay gate
+Date: 2027-01-02
+Branch: feature/case-study/progression-invariants
+Source HEAD: a065c3eb94a07535b9f473d85026b0bbc6db7117
+Executable SHA-256:
+9620a989686fefbd109723c9db022bdfd3fda4482eb311b6b8dd83a6d50045ee
+
+Observed:
+- Existing Builds/NexusAdventure.app was opened through Finder.
+- Computer Use discovered com.DefaultCompany.NexusAdventure running.
+- The app had one window.
+- AX reported: "this window isn't on screen, as on another Space."
+- AX Raise did not move the window onto the current Space.
+- The current desktop screenshot was blank/black.
+- No security dialog was visible in the observed session.
+
+Not observed:
+- Cold-launch menu/title UI.
+- WASD movement or jump.
+- Crystal count or duplicate prevention.
+- Checkpoint or fall/hazard recovery.
+- Gate opening or finish overlay.
+- Restart.
+- Pause/resume.
+- Save/continue and quit/relaunch persistence.
+- Screenshots/video or device details.
+
+Gate: BLOCKED / UNVERIFIED.
+No manual gameplay PASS was assigned.
+No rebuild, UI takeover, focus workaround, permission change, save manipulation,
+license action, secret, fee, commit, push, merge, deploy, install, or deletion.
